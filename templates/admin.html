@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin - CurrentAffairs.AI{% endblock %}
+{% block content %}
+  <section class="topbar">
+    <div>
+      <p class="eyebrow">Admin console</p>
+      <h1>Publish current affairs summaries</h1>
+    </div>
+  </section>
+
+  <form class="admin-form" method="post" enctype="multipart/form-data">
+    <div class="form-row">
+      <label>Headline<input name="heading" placeholder="Article headline"></label>
+      <label>Date<input type="date" name="ndate" value="{{ today }}"></label>
+    </div>
+    <div class="form-row">
+      <label>Category<input name="category" placeholder="Economy, Polity, Science"></label>
+      <label>Relevance
+        <select name="relevancy">
+          <option>High</option>
+          <option selected>Medium</option>
+          <option>Low</option>
+        </select>
+      </label>
+    </div>
+    <label>Article or extracted text<textarea name="article" rows="9" placeholder="Paste article text or write a concise summary"></textarea></label>
+    <label>News image<input type="file" name="image" accept="image/*"></label>
+    <button class="primary" type="submit">Publish summary</button>
+  </form>
+
+  <section class="table-wrap">
+    <h2>Recent uploads</h2>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Heading</th><th>Category</th><th>Relevance</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for article in articles %}
+          <tr>
+            <td>{{ article.ndate }}</td>
+            <td>{{ article.heading }}</td>
+            <td>{{ article.category }}</td>
+            <td>{{ article.relevancy }}</td>
+            <td>
+              <form action="{{ url_for('delete_article', result_id=article.id) }}" method="post">
+                <button class="danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

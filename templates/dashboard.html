@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - CurrentAffairs.AI{% endblock %}
+{% block content %}
+  <section class="topbar">
+    <div>
+      <p class="eyebrow">Yesterday's feed - {{ default_date }}</p>
+      <h1>Current affairs dashboard</h1>
+    </div>
+    <div class="token-meter">
+      <strong>{{ remaining }}</strong>
+      <span>AI searches left today</span>
+    </div>
+  </section>
+
+  {% if generated_yesterday %}
+    <div class="notice">Yesterday's current-affairs feed was generated for {{ default_date }}.</div>
+  {% endif %}
+
+  <form class="filter-bar" method="get">
+    <input type="search" name="q" value="{{ filters.q }}" placeholder="Search articles, topics, categories">
+    <input type="date" name="date" value="{{ filters.date }}">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for item in categories %}
+        <option value="{{ item.category }}" {% if filters.category == item.category %}selected{% endif %}>{{ item.category }}</option>
+      {% endfor %}
+    </select>
+    <select name="relevancy">
+      <option value="">All relevance</option>
+      {% for label in ["High", "Medium", "Low"] %}
+        <option value="{{ label }}" {% if filters.relevancy == label %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Apply</button>
+  </form>
+
+  <section class="article-grid">
+    {% for article in articles %}
+      {% include "_article.html" %}
+    {% else %}
+      <div class="empty-state">No summaries match these filters.</div>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}AI Search - CurrentAffairs.AI{% endblock %}
+{% block content %}
+  <section class="topbar">
+    <div>
+      <p class="eyebrow">Semantic retrieval</p>
+      <h1>Ask for exam-ready news</h1>
+    </div>
+    <div class="token-meter">
+      <strong>{{ remaining }}</strong>
+      <span>of {{ 40 }} left</span>
+    </div>
+  </section>
+
+  <form class="search-panel" method="post">
+    <input name="query" value="{{ query }}" placeholder="Example: Indian Budget 2025 highlights for UPSC" required>
+    <button class="primary" type="submit">Search</button>
+  </form>
+
+  <section class="article-grid">
+    {% if ai_result %}
+      <h2 class="section-title">AI generated brief</h2>
+      {% set article = ai_result %}
+      {% include "_article.html" %}
+    {% elif not query %}
+      <div class="empty-state">Enter a query to retrieve matching summaries or generate a new one.</div>
+    {% endif %}
+
+    {% if related_results %}
+      <h2 class="section-title">Related saved articles</h2>
+      {% for article in related_results %}
+        {% include "_article.html" %}
+      {% endfor %}
+    {% endif %}
+  </section>
+{% endblock %}

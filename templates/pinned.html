@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Pinned - CurrentAffairs.AI{% endblock %}
+{% block content %}
+  <section class="topbar">
+    <div>
+      <p class="eyebrow">Revision shelf</p>
+      <h1>Pinned articles</h1>
+    </div>
+  </section>
+  <section class="article-grid">
+    {% for article in articles %}
+      {% include "_article.html" %}
+    {% else %}
+      <div class="empty-state">Pinned summaries will appear here for quick revision.</div>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+<article class="article-card">
+  <header>
+    <div>
+      <div class="meta-row">
+        <span>{{ article.ndate }}</span>
+        <span>{{ article.category }}</span>
+        <span class="badge {{ article.relevancy|lower }}">{{ article.relevancy }}</span>
+      </div>
+      <h3>{{ article.heading }}</h3>
+    </div>
+    {% if article.pinned %}
+      <form action="{{ url_for('unpin', result_id=article.id) }}" method="post">
+        <button class="icon-btn" title="Unpin" aria-label="Unpin">Pin</button>
+      </form>
+    {% else %}
+      <form action="{{ url_for('pin', result_id=article.id) }}" method="post">
+        <button class="icon-btn" title="Pin" aria-label="Pin">Pin</button>
+      </form>
+    {% endif %}
+  </header>
+  <div class="article-body">{{ article.article|md|safe }}</div>
+  {% if article.source %}
+    <footer>Source: {{ article.source }}</footer>
+  {% endif %}
+</article>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ "Register" if mode == "register" else "Login" }} - CurrentAffairs.AI{% endblock %}
+{% block content %}
+  <section class="auth-panel">
+    <div class="auth-copy">
+      <div class="brand auth-brand">
+        <span class="brand-mark">CA</span>
+        <span>CurrentAffairs.AI</span>
+      </div>
+      <h1>Exam-focused current affairs, summarized and ready to revise.</h1>
+      <p>Search, browse, and pin concise AI-assisted summaries for UPSC, MPSC, banking, and other competitive exams.</p>
+    </div>
+    <form class="form-card" method="post">
+      <h2>{{ "Create account" if mode == "register" else "Welcome back" }}</h2>
+      <label>
+        Email
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" placeholder="Minimum 6 characters" required>
+      </label>
+      {% if mode == "register" %}
+        <label>
+          Confirm password
+          <input type="password" name="confirm" placeholder="Repeat password" required>
+        </label>
+      {% endif %}
+      <button class="primary" type="submit">{{ "Register" if mode == "register" else "Login" }}</button>
+      {% if mode == "register" %}
+        <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a>.</p>
+      {% else %}
+        <p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+        <p class="hint">Admin seed: admin@currentaffairs.ai / admin123</p>
+      {% endif %}
+    </form>
+  </section>
+{% endblock %}
